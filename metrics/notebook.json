@@ -1,0 +1,29 @@
+{
+ "task": "notebook",
+ "variant": "",
+ "metrics": [
+  {
+   "metric": "notebook lines read exactly",
+   "value": 0.9954233409610984,
+   "op": ">=",
+   "threshold": 0.95,
+   "target": 0.99,
+   "verdict": "PASS",
+   "points": 10.54233409610984
+  },
+  {
+   "metric": "notebook wrong answers F1",
+   "value": 0.9917355371900827,
+   "op": ">=",
+   "threshold": 0.9,
+   "target": 0.98,
+   "verdict": "PASS",
+   "points": 10.586776859504134
+  }
+ ],
+ "task_points": 10.564555477806987,
+ "details": {
+  "lines": 437,
+  "wrong answers in labels": 120
+ }
+}

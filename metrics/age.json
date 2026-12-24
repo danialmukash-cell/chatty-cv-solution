@@ -1,0 +1,78 @@
+{
+ "task": "age",
+ "variant": "",
+ "metrics": [
+  {
+   "metric": "age recall child",
+   "value": 0.845016077170418,
+   "op": ">=",
+   "threshold": 0.85,
+   "target": 0.95,
+   "verdict": "FAIL",
+   "points": 0.0
+  },
+  {
+   "metric": "age recall teen",
+   "value": 0.4022015241320914,
+   "op": ">=",
+   "threshold": 0.4,
+   "target": 0.7,
+   "verdict": "PASS",
+   "points": 6.029353655094552
+  },
+  {
+   "metric": "age recall adult",
+   "value": 0.9076417619858846,
+   "op": ">=",
+   "threshold": 0.9,
+   "target": 0.97,
+   "verdict": "PASS",
+   "points": 6.436672113479122
+  },
+  {
+   "metric": "age balanced accuracy",
+   "value": 0.7182864544294647,
+   "op": ">=",
+   "threshold": 0.68,
+   "target": 0.85,
+   "verdict": "PASS",
+   "points": 6.900857751281522
+  },
+  {
+   "metric": "age worst race gap",
+   "value": 0.019706723469247067,
+   "op": "<=",
+   "threshold": 0.05,
+   "target": 0.02,
+   "verdict": "PASS",
+   "points": 10.039103537433725
+  }
+ ],
+ "task_points": 5.8811974114577845,
+ "details": {
+  "items": 10954,
+  "items without answer (counted wrong)": 0,
+  "answers with unknown label (counted wrong)": {},
+  "answers for ids not in labels (ignored)": 0,
+  "confusion (truth -> predicted: count)": {
+   "adult -> adult": 7459,
+   "adult -> child": 142,
+   "adult -> teen": 617,
+   "child -> adult": 66,
+   "child -> child": 1314,
+   "child -> teen": 175,
+   "teen -> adult": 420,
+   "teen -> child": 286,
+   "teen -> teen": 475
+  },
+  "balanced accuracy by race": {
+   "Black": 0.7058381560022408,
+   "East Asian": 0.6985797309602176,
+   "Indian": 0.7110805629746256,
+   "Latino_Hispanic": 0.7330111057485581,
+   "Middle Eastern": 0.713481429089115,
+   "Southeast Asian": 0.7185987293052923,
+   "White": 0.7069347994515538
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "task": "asd",
+ "variant": "v",
+ "metrics": [
+  {
+   "metric": "ASD mAP",
+   "value": 0.7657049876277042,
+   "op": ">=",
+   "threshold": 0.5,
+   "target": 0.75,
+   "verdict": "PASS",
+   "points": 10.251279802043268
+  },
+  {
+   "metric": "ASD AUC",
+   "value": 0.8740764686668776,
+   "op": ">=",
+   "threshold": 0.8,
+   "target": 0.9,
+   "verdict": "PASS",
+   "points": 8.963058746675102
+  },
+  {
+   "metric": "ASD balanced accuracy",
+   "value": 0.7916834553929749,
+   "op": ">=",
+   "threshold": 0.72,
+   "target": 0.82,
+   "verdict": "PASS",
+   "points": 8.867338215718998
+  },
+  {
+   "metric": "ASD balanced accuracy small faces",
+   "value": 0.6252975178510711,
+   "op": ">=",
+   "threshold": 0.62,
+   "target": 0.75,
+   "verdict": "PASS",
+   "points": 6.163000549263727
+  },
+  {
+   "metric": "ASD start delay p90 s",
+   "value": 0.20000000000000107,
+   "op": "<=",
+   "threshold": 0.6,
+   "target": 0.3,
+   "verdict": "PASS",
+   "points": 11.333333333333318
+  },
+  {
+   "metric": "ASD stop delay p90 s",
+   "value": 2.0,
+   "op": "<=",
+   "threshold": 0.6,
+   "target": 0.3,
+   "verdict": "FAIL",
+   "points": 0.0
+  },
+  {
+   "metric": "ASD missed speech segments",
+   "value": 0.06666666666666667,
+   "op": "<=",
+   "threshold": 0.25,
+   "target": 0.1,
+   "verdict": "PASS",
+   "points": 10.88888888888889
+  }
+ ],
+ "task_points": 8.06669993370333,
+ "details": {
+  "rows": 12940,
+  "rows without answer (counted as score 0, not speaking)": 0,
+  "speaking rows": 3498,
+  "small face rows (<60 px)": 2070,
+  "speech segments >= 0.6 s": 195,
+  "variant": "video only"
+ }
+}

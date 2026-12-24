@@ -1,0 +1,30 @@
+{
+ "task": "teach",
+ "variant": "",
+ "metrics": [
+  {
+   "metric": "teach known accuracy",
+   "value": 0.48333333333333334,
+   "op": ">=",
+   "threshold": 0.45,
+   "target": 0.8,
+   "verdict": "PASS",
+   "points": 6.3809523809523805
+  },
+  {
+   "metric": "teach unknown accepted",
+   "value": 0.5666666666666667,
+   "op": "<=",
+   "threshold": 0.2,
+   "target": 0.05,
+   "verdict": "FAIL",
+   "points": 0.0
+  }
+ ],
+ "task_points": 3.1904761904761902,
+ "details": {
+  "known items": 360,
+  "unknown items": 150,
+  "answers with a label that is not item01..item12 or unknown (counted wrong)": {}
+ }
+}

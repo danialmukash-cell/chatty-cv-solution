@@ -1,0 +1,83 @@
+{
+ "task": "mood",
+ "variant": "",
+ "metrics": [
+  {
+   "metric": "mood macro F1",
+   "value": 0.6829095114468008,
+   "op": ">=",
+   "threshold": 0.65,
+   "target": 0.8,
+   "verdict": "PASS",
+   "points": 6.8775869719146865
+  },
+  {
+   "metric": "mood calm called sad or angry",
+   "value": 0.26833976833976836,
+   "op": "<=",
+   "threshold": 0.1,
+   "target": 0.03,
+   "verdict": "FAIL",
+   "points": 0.0
+  },
+  {
+   "metric": "mood worst race gap",
+   "value": 0.03394515811733634,
+   "op": "<=",
+   "threshold": 0.08,
+   "target": 0.03,
+   "verdict": "PASS",
+   "points": 9.684387350613093
+  },
+  {
+   "metric": "mood worst age group gap",
+   "value": 0.0514704903611084,
+   "op": "<=",
+   "threshold": 0.08,
+   "target": 0.03,
+   "verdict": "PASS",
+   "points": 8.282360771111328
+  }
+ ],
+ "task_points": 6.2110837734097775,
+ "details": {
+  "items": 2210,
+  "items without answer (counted wrong)": 0,
+  "answers with unknown label (counted wrong)": {},
+  "answers for ids not in labels (ignored)": 0,
+  "confusion (truth -> predicted: count)": {
+   "angry -> angry": 589,
+   "angry -> calm": 117,
+   "angry -> happy": 46,
+   "angry -> sad": 83,
+   "calm -> angry": 68,
+   "calm -> calm": 360,
+   "calm -> happy": 19,
+   "calm -> sad": 71,
+   "happy -> angry": 51,
+   "happy -> calm": 24,
+   "happy -> happy": 530,
+   "happy -> sad": 27,
+   "sad -> angry": 43,
+   "sad -> calm": 49,
+   "sad -> happy": 12,
+   "sad -> sad": 121
+  },
+  "F1 by mood": {
+   "calm": 0.6741573033707865,
+   "happy": 0.8555286521388217,
+   "sad": 0.45920303605313095,
+   "angry": 0.742749054224464
+  },
+  "balanced accuracy by race": {
+   "African American": 0.6934502071688241,
+   "Asian": 0.6602436641956807,
+   "Caucasian": 0.7032722772584488
+  },
+  "balanced accuracy by age group": {
+   "20-29": 0.7365316239283949,
+   "30-44": 0.6901274734715456,
+   "45+": 0.6427183319519086
+  }
+ }
+}
