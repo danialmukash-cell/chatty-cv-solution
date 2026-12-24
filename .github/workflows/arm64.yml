@@ -1,0 +1,89 @@
+name: Offline ARM64 check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 12
+    steps:
+      - name: Verify and load the public release
+        shell: bash
+        run: |
+          set -eu
+          test "$(uname -m)" = aarch64
+          curl -fsSL --retry 4 https://github.com/danialmukash-cell/chatty-cv-solution/releases/download/v1.0.0/solution.tar.gz -o solution.tar.gz
+          echo 'febcc26d44ab32c2aa7e5d0fddf0b63af8e47e2c93581c178be7c5137dc548d1  solution.tar.gz' | sha256sum --check
+          docker load -i solution.tar.gz
+          test "$(docker image inspect -f '{{.Os}}/{{.Architecture}}' chatty-cv-solution:latest)" = linux/arm64
+      - name: Make synthetic inputs with no external data
+        run: |
+          mkdir -p inputs out
+          docker run --rm -i --network none --read-only --tmpfs /tmp:size=128m -v "$PWD/inputs:/fixtures" chatty-cv-solution:latest python - <<'PY'
+          from pathlib import Path
+          import cv2,numpy as np, json,wave
+          import shutil
+          p=Path('/fixtures')
+          rng=np.random.default_rng(2026)
+          for task,count,size in [('age',768,96),('mood',384,112),('teach',24,480)]:
+              root=p/task
+              (root/'img').mkdir(parents=True)
+              (root/'meta.json').write_text(json.dumps({'task':task,'count':count}))
+              for i in range(count):
+                  img=rng.integers(0,256,(size,640 if task=='teach' else size,3),dtype=np.uint8)
+                  cv2.imwrite(str(root/'img'/f'{i:05}.jpg'),img)
+          for i in range(2):
+              c=p/'teach/train'/f'item{i+1:02}'
+              c.mkdir(parents=True)
+              for j in range(5):shutil.copyfile(p/'teach/img'/f'{5*i+j:05}.jpg',c/f'{j}.jpg')
+          (p/'notebook/img').mkdir(parents=True)
+          sheet=np.full((960,1280,3),245,'u1')
+          for j,c in enumerate('1+2=3'):
+              cv2.putText(sheet,c,(450+j*40,200),cv2.FONT_HERSHEY_SIMPLEX,1.2,(30,20,10),3)
+          cv2.imwrite(str(p/'notebook/img/example.jpg'),sheet)
+          root=p/'asd'
+          (root/'clips').mkdir(parents=True)
+          (root/'meta.json').write_text(json.dumps({'task':'asd','clips':{'x':{'duration_s':4,'fps':25}}}))
+          (root/'faces.csv').write_text('clip_id,t_s,face_id,x1,y1,x2,y2,face_px\n'+''.join(f'x,{j/5:.2f},f,120,120,220,240,100\n' for j in range(20)))
+          with wave.open(str(root/'clips/x.wav'),'wb') as f:
+              f.setparams((1,2,16000,0,'NONE','NONE'))
+              f.writeframes(bytes(128000))
+          enc=cv2.VideoWriter(str(root/'clips/x.mp4'),cv2.VideoWriter_fourcc(*'mp4v'),25,(640,480))
+          assert enc.isOpened()
+          for j in range(100):
+              frame=np.full((480,640,3),100,'u1')
+              cv2.circle(frame,(165,205),3+j%6,(15,15,15),-1)
+              enc.write(frame)
+          enc.release()
+          PY
+      - name: Run all variants under CPU and memory limits
+        run: |
+          set -eu
+          run_case() {
+            task=$1
+            key=$2
+            shift 2
+            start=$(date +%s%N)
+            docker run --rm --pull never --read-only --network none --tmpfs /tmp:size=2g --cpus 1 --memory 1g -v "$PWD/inputs/$task:/in:ro" -v "$PWD/out:/out" chatty-cv-solution:latest /solution/run "$task" /in "/out/$key.csv" "$@"
+            elapsed=$(( ($(date +%s%N) - start)/1000000 ))
+            echo "$key elapsed_ms=$elapsed rows=$(wc -l < "out/$key.csv")"
+            head -2 "out/$key.csv"
+          }
+          run_case age age
+          run_case mood mood
+          run_case notebook notebook
+          run_case teach teach
+          run_case asd av --variant av
+          sudo rm inputs/asd/clips/x.wav
+          run_case asd v --variant v
+          test "$(wc -l < out/age.csv)" = 769
+          test "$(wc -l < out/mood.csv)" = 385
+          test "$(wc -l < out/teach.csv)" = 25
+          test "$(wc -l < out/notebook.csv)" = 2
+          test "$(wc -l < out/av.csv)" = 21
+          test "$(wc -l < out/v.csv)" = 21
+          rc=0
+          docker run --rm --network none --read-only chatty-cv-solution:latest /solution/run pose /in /out/pose.json || rc=$?
+          test "$rc" = 3
+
