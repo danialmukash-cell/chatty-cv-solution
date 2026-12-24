@@ -39,8 +39,9 @@ jobs:
               for j in range(5):shutil.copyfile(p/'teach/img'/f'{5*i+j:05}.jpg',c/f'{j}.jpg')
           (p/'notebook/img').mkdir(parents=True)
           sheet=np.full((960,1280,3),245,'u1')
-          for j,c in enumerate('1+2=3'):
-              cv2.putText(sheet,c,(450+j*40,200),cv2.FONT_HERSHEY_SIMPLEX,1.2,(30,20,10),3)
+          for i in range(6):
+              for j,c in enumerate('12+3=15' if i%2==0 else '12+3=13'):
+                  cv2.putText(sheet,c,(450+j*40,160+110*i),cv2.FONT_HERSHEY_SIMPLEX,1.2,(30,20,10),3)
           cv2.imwrite(str(p/'notebook/img/example.jpg'),sheet)
           root=p/'asd'
           (root/'clips').mkdir(parents=True)
@@ -80,7 +81,9 @@ jobs:
           test "$(wc -l < out/age.csv)" = 769
           test "$(wc -l < out/mood.csv)" = 385
           test "$(wc -l < out/teach.csv)" = 25
-          test "$(wc -l < out/notebook.csv)" = 2
+          test "$(wc -l < out/notebook.csv)" = 7
+          test "$(grep -c ',12+3=15,1$' out/notebook.csv)" = 3
+          test "$(grep -c ',12+3=13,0$' out/notebook.csv)" = 3
           test "$(wc -l < out/av.csv)" = 21
           test "$(wc -l < out/v.csv)" = 21
           rc=0
